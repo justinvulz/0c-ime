@@ -37,7 +37,7 @@ assert withModels -> withNeural;
 let
   # Bump together with the two release tarball hashes below. The dictionary must match data/dictionary.lock.json
   # of this tree (checked in postPatch).
-  version = "0.2.6";
+  version = "0.2.13";
 
   src = lib.fileset.toSource {
     root = ../.;
@@ -59,12 +59,12 @@ let
   # The compiled dictionary (assets/data) is not in git; it ships in the release source tarball.
   sourceTarball = fetchurl {
     url = "${release}/0c-ime-${version}.tar.xz";
-    hash = "sha256-7NzG9kQEnU+JZFXoTb3hzmLRJXDEVr0b7TnS9JH9qFo=";
+    hash = "sha256-SmHbtQgQneAZL4G9WJDJpgAaSja4VBUTDTqoq2vkQp0=";
   };
 
   modelsTarball = fetchurl {
     url = "${release}/0c-ime-models-${version}.tar.xz";
-    hash = "sha256-YgreNuCB12iiJeVkJje6xUSlmvnsMklMJGjQGavlI38=";
+    hash = "sha256-HNvcMrX1YqlXX/SKjeCp83rhZsVqXFTRvdErSEp/7Y8=";
   };
 
   # Only used for its vendored Go modules; the binaries are built by the Makefile below.
