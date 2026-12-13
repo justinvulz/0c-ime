@@ -103,14 +103,14 @@ in
 
 | 選項 | 預設 | 說明 |
 |---|---|---|
-| `withModels` | `false` | 內附已配對的神經模型（約 250 MB，取自 Release 的模型 tarball），不必在設定程式下載，也不提醒下載 |
-| `withNeural` | `true` | 附 Python、NumPy、ONNX Runtime 給神經選字與補標點；`false` 時只用統計選字，也不提供下載模型 |
+| `withModels` | `false` | 內附已配對的神經模型（約 250 MB，取自 Release 的模型 tarball，建置時把 `model.onnx` 轉成推論用的 `model.qsel`），不必在設定程式下載，也不提醒下載 |
+| `withNeural` | `true` | 設定程式提供下載神經模型（神經選字與補標點）；`false` 時只用統計選字，不提供下載也不提醒。推論程式 `0c-neural` 一律安裝，不需要 Python |
 | `withSettings` | `true` | 設定程式（`0c-settings`） |
 | `withIbus` | `false` | 一併建 IBus 外殼；改用 IBus 時放進 `i18n.inputMethod.ibus.engines` |
 
 ## 神經模型
 
-預設不內附模型。在設定程式的「模型」頁按「下載模型」，從 Hugging Face 下載到 `~/.local/share/zuin/models/`，不會在背景自動下載；推論用的 Python 環境已經包在套件裡，不必另外安裝。沒有模型時以統計引擎選字。
+預設不內附模型。在設定程式的「模型」頁按「下載模型」，從 Hugging Face 下載到 `~/.local/share/zuin/models/`，不會在背景自動下載；下載的 `model.onnx` 在本機轉成 `model.qsel`，由套件裡的推論程式 `0c-neural` 執行，不需要 Python 或 ONNX Runtime。沒有模型時以統計引擎選字。
 
 ## 更新
 
@@ -139,7 +139,7 @@ make assets MODELS=0 # 第一次：字典放到 assets/data（要神經選字就
 go test ./...
 ```
 
-殼裡有 Go（`GOTOOLCHAIN=local`）、gopls、Python 3 與 NumPy／ONNX Runtime（神經 worker）、g++ 與 Fcitx5（`make -C platforms/linux-fcitx5`）、Rust 與 WebKitGTK（設定程式）。
+殼裡有 Go（`GOTOOLCHAIN=local`）、gopls、Python 3 與 NumPy／ONNX Runtime（scripts 的測試、`make -C platforms/neural/qsel test`）、C 編譯器（神經推論 worker）、g++ 與 Fcitx5（`make -C platforms/linux-fcitx5`）、Rust 與 WebKitGTK（設定程式）。
 
 ## 換版本（維護者）
 

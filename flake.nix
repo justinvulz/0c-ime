@@ -24,8 +24,9 @@
         }
       );
 
-      # nix develop: Go and Python for go test / the release scripts, g++ and Fcitx5 for platforms/linux-fcitx5,
-      # Rust and WebKitGTK for the settings app (platforms/settings), and NumPy + ONNX Runtime for the neural workers.
+      # nix develop: Go and Python for go test / the release scripts, a C compiler for the neural worker
+      # (platforms/neural/qsel), g++ and Fcitx5 for platforms/linux-fcitx5, Rust and WebKitGTK for the settings app
+      # (platforms/settings), and NumPy + ONNX Runtime to check the worker against the original models.
       devShells = forAllSystems (
         system:
         let
